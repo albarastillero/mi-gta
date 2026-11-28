@@ -8,12 +8,16 @@ include 'includes/header.php';
 $nombre = $_GET['nombre'] ?? 'Agente anónimo';
 $dificultad = $_GET['dificultad'] ?? 'Fácil';
 $protagonista = $_GET['protagonista'] ?? '';
+$comentario = $_GET['comentario'] ?? 'Sin comentarios';
 
 // Filtrar misiones según la dificultad seleccionada
 $misionesFiltradas = filtrarPorDificultad($misiones, $dificultad);
 
+$misionesFiltradas = ordenarPorRecompensa($misionesFiltradas);
 // Calcular recompensa total
 $totalRecompensa = calcularRecompensaTotal($misionesFiltradas);
+
+$recompensaMayor = obtenerMisionMasCara($misionesFiltradas);
 
 ?>
 
@@ -55,7 +59,10 @@ $totalRecompensa = calcularRecompensaTotal($misionesFiltradas);
 <div class="card">
     <p><strong>Recompensa total:</strong> <?php echo MONEDA . ' ' . number_format($totalRecompensa, 0, ',', '.'); ?></p>
     <p><strong>Número de misiones:</strong> <?php echo count($misionesFiltradas); ?></p>
+    <p><strong>Misión con mayor recompensa:</strong> <?php echo "La misión con mayor recompensa es: ". $recompensaMayor ['nombre']; ?></p>
 </div>
+<h3>Comentarios: </h3>
+    <p><?php echo htmlspecialchars($comentario) ?></p>
 
 <p><a href="index.php">← Volver a asignar otra misión</a></p>
 

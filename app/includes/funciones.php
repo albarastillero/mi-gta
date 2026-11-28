@@ -29,7 +29,7 @@ function filtrarPorDificultad(array $listaMisiones, string $dificultad): array {
     return $resultado;
 }
 
-function generarEstrellas($dificultad): string {
+function generarEstrellas($dificultad){
     $estrellas = 1;
         if ($dificultad === 'Media') $estrellas = 2;
         if ($dificultad === 'Difícil') $estrellas = 3;
@@ -41,6 +41,28 @@ function generarEstrellas($dificultad): string {
         }
         return $resultado;
 }
+
+
+function obtenerMisionMasCara($misiones){
+    $misionMasCara = $misiones[0];
+
+    foreach ($misiones as $mision) {
+        if ($mision['recompensa'] > $misionMasCara['recompensa']) {
+            $misionMasCara = $mision;
+        }
+    }
+
+    return $misionMasCara;
+}
+
+function ordenarPorRecompensa($misiones) {
+    usort($misiones, function ($a, $b) {
+        return $b['recompensa'] <=> $a['recompensa'];
+    });
+
+    return $misiones;
+}
+
 /**
  * Genera un saludo personalizado para el agente.
  * @param string $nombre Nombre del personaje.

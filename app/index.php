@@ -32,6 +32,9 @@ include 'includes/header.php';
         <?php endforeach; ?>
     </select>
 
+    <label for="comentario">Comentario:</label>
+    <input type="text" id="comentario" name="comentario" placeholder="Introduce un comentario">
+
     <button type="submit">Asignar misión</button>
 </form>
 

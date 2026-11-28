@@ -6,6 +6,7 @@ include 'includes/datos.php';
 $nombre = $_POST['nombre'] ?? '';
 $dificultad = $_POST['dificultad'] ?? '';
 $protagonista = $_POST['protagonista'] ?? '';
+$comentario = $_POST['comentario'] ?? '';
 
 // Validación básica
 if (empty($nombre) || empty($dificultad) || empty($protagonista)) {
@@ -17,7 +18,8 @@ if (empty($nombre) || empty($dificultad) || empty($protagonista)) {
 $parametros = http_build_query([
     'nombre' => $nombre,
     'dificultad' => $dificultad,
-    'protagonista' => $protagonista
+    'protagonista' => $protagonista,
+    'comentario' => $comentario
 ]);
 
 header('Location: resultados.php?' . $parametros);

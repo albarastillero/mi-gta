@@ -41,13 +41,15 @@ $misiones = [
         'protagonista' => 'Trevor',
         'descripcion' => 'Intercepta un tren de carga en el desierto.'
     ]
+    
 ];
 
 // Array asociativo de personajes disponibles
 $personajes = [
     'Michael' => 'Michael De Santa',
     'Franklin' => 'Franklin Clinton',
-    'Trevor' => 'Trevor Philips'
+    'Trevor' => 'Trevor Philips',
+    'Lucia' => 'Lucia Caminos'
 ];
 
 // Array indexado de dificultades

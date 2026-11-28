@@ -14,6 +14,7 @@ $misionesFiltradas = filtrarPorDificultad($misiones, $dificultad);
 
 // Calcular recompensa total
 $totalRecompensa = calcularRecompensaTotal($misionesFiltradas);
+
 ?>
 
 <h2>📋 Resultados de la operación</h2>
@@ -31,6 +32,10 @@ $totalRecompensa = calcularRecompensaTotal($misionesFiltradas);
         <div class="card">
             <h4><?php echo htmlspecialchars($mision['nombre']); ?></h4>
             <p><?php echo htmlspecialchars($mision['descripcion']); ?></p>
+            <?php
+// Generar estrellas según dificultad
+            echo "<p>Dificultad: ", generarEstrellas($dificultad). "</p>";
+?>
             <p>
                 <span class="badge"><?php echo htmlspecialchars($mision['dificultad']); ?></span>
                 <strong>Recompensa:</strong> <?php echo MONEDA . ' ' . number_format($mision['recompensa'], 0, ',', '.'); ?>

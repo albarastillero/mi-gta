@@ -29,6 +29,18 @@ function filtrarPorDificultad(array $listaMisiones, string $dificultad): array {
     return $resultado;
 }
 
+function generarEstrellas($dificultad): string {
+    $estrellas = 1;
+        if ($dificultad === 'Media') $estrellas = 2;
+        if ($dificultad === 'Difícil') $estrellas = 3;
+
+        $resultado="";
+
+        for ($i = 0; $i < $estrellas; $i++) {
+            $resultado .= "⭐";
+        }
+        return $resultado;
+}
 /**
  * Genera un saludo personalizado para el agente.
  * @param string $nombre Nombre del personaje.

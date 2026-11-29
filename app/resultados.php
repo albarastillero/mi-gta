@@ -8,7 +8,7 @@ include 'includes/header.php';
 $nombre = $_GET['nombre'] ?? 'Agente anónimo';
 $dificultad = $_GET['dificultad'] ?? 'Fácil';
 $protagonista = $_GET['protagonista'] ?? '';
-$comentario = $_GET['comentario'] ?? 'Sin comentarios';
+$comentario = $_GET['comentario'] ?? '';
 
 // Filtrar misiones según la dificultad seleccionada
 $misionesFiltradas = filtrarPorDificultad($misiones, $dificultad);
